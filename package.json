@@ -1,9 +1,33 @@
 {
-  "name": "@local/dsh-system-monitor",
+  "name": "@lichaoci-lcc/dsh-system-monitor",
   "version": "1.0.0",
-  "private": true,
-  "type": "module",
   "description": "System monitor chip in the DSH header: CPU, GPU, memory, disk, network and chip temperatures of the machine that runs the Harness.",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "macos",
+    "system-monitor",
+    "cpu",
+    "gpu",
+    "memory",
+    "temperature",
+    "smc",
+    "apple-silicon"
+  ],
+  "homepage": "https://github.com/lichaoci-lcc/dsh-system-monitor#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lichaoci-lcc/dsh-system-monitor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lichaoci-lcc/dsh-system-monitor/issues"
+  },
+  "license": "MIT",
+  "engines": {
+    "dsh": ">=0.2.2-rc.5"
+  },
+  "type": "module",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
@@ -20,6 +44,9 @@
     "docs",
     "icon.svg"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
@@ -33,30 +60,5 @@
         "@deepseek-ai/dsh-client-ui-conversation"
       ]
     }
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/lichaoci-lcc/dsh-system-monitor.git"
-  },
-  "homepage": "https://github.com/lichaoci-lcc/dsh-system-monitor#readme",
-  "bugs": {
-    "url": "https://github.com/lichaoci-lcc/dsh-system-monitor/issues"
-  },
-  "license": "MIT",
-  "keywords": [
-    "deepseek-harness",
-    "dsh",
-    "dsh-plugin",
-    "macos",
-    "system-monitor",
-    "cpu",
-    "gpu",
-    "memory",
-    "temperature",
-    "smc",
-    "apple-silicon"
-  ],
-  "engines": {
-    "dsh": ">=0.2.2-rc.5"
   }
 }

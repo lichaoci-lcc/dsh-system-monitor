@@ -33,11 +33,19 @@ Apple Silicon 的芯片二极管温度不在 `powermetrics` 之外公开提供�
 
 ## 安装
 
+**从 npm 安装（推荐）**
+
+```sh
+dsh plugin add @lichaoci-lcc/dsh-system-monitor
+```
+
+**从本地目录安装**
+
 1. 把本仓库克隆或下载到任意目录；
 2. 打开 DSH 桌面端 → 侧边栏 **插件（Plugins）** → **添加插件（Add plugin）** → 选择该目录；
 3. 启用后，对话标题栏右侧出现状态条（无需重启）。
 
-也可以在 DSH 里让 agent 用 `plugin_manager install_bundle` 安装这个本地目录。
+也可以在 DSH 里让 agent 用 `plugin_manager install_bundle` 安装本地目录。
 
 ## 数据与隐私
 
@@ -112,6 +120,14 @@ Apple Silicon die temperatures are not available through public tools, but the `
 3. needs **Xcode Command Line Tools** (`xcode-select --install`). Without a compiler, on a failed build, or when the system refuses SMC access, the panel falls back to the battery sensor and states the reason — it never pretends to have chip temperatures.
 
 ## Install
+
+**From npm (recommended)**
+
+```sh
+dsh plugin add @lichaoci-lcc/dsh-system-monitor
+```
+
+**From a local directory**
 
 1. Clone or download this repository into any directory;
 2. Open the DSH desktop app → **Plugins** → **Add plugin** → select that directory;
