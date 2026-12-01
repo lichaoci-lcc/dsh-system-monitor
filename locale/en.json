@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "System monitor",
+    "description": "Shows this machine's CPU, GPU, memory, disk, network and temperature in the conversation header, on the right of the Session title row. A compact chip summarizes CPU, GPU, memory, temperature and network; click it for the detail panel with utilization bars, per-cluster chip die temperatures, the battery sensor, thermal state, disk volume capacity, the macOS memory breakdown, network rates, history curves, uptime and refresh cadence. Chip temperatures come from Apple's SMC: on first use the plugin compiles the bundled C reader once with the local toolchain into the Harness cache directory and reuses it; it needs Xcode Command Line Tools, requires no administrator rights, and falls back to the battery sensor with an explanation when the SMC is closed or the build fails. Samples are read locally every two seconds while a Session is open (slower in a hidden window) and never leave this machine. macOS supplies the full set, including GPU utilization and the wired/active/inactive/compressed memory split; other systems show CPU, memory and disk and leave GPU, the memory breakdown, network and temperature empty. Turning the plugin off removes the chip and stops sampling.",
+    "detail": "docs/DETAIL.md"
+  }
+}
