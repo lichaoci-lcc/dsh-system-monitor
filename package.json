@@ -33,5 +33,30 @@
         "@deepseek-ai/dsh-client-ui-conversation"
       ]
     }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lichaoci-lcc/dsh-system-monitor.git"
+  },
+  "homepage": "https://github.com/lichaoci-lcc/dsh-system-monitor#readme",
+  "bugs": {
+    "url": "https://github.com/lichaoci-lcc/dsh-system-monitor/issues"
+  },
+  "license": "MIT",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "macos",
+    "system-monitor",
+    "cpu",
+    "gpu",
+    "memory",
+    "temperature",
+    "smc",
+    "apple-silicon"
+  ],
+  "engines": {
+    "dsh": ">=0.2.2-rc.5"
   }
 }
