@@ -485,36 +485,46 @@ export function apply(ctx) {
     chipTemperature.dispose()
   }, 'system-monitor: sampler lifetime')
 
-  ctx.effect(() => ctx.connection.fetch.register({
-    path: ROUTE_PATH,
-    methods: ['POST'],
-    requestBody: 'buffered',
-    async fetch(request) {
-      // Connection has already applied browser authentication and the Host
-      // and Origin trust fence; exact routes reject non-owner Peers.
-      if (request.method !== 'POST') return new Response('method not allowed', { status: 405 })
-      const mediaType = request.headers.get('content-type')?.split(';', 1)[0]?.trim().toLowerCase()
-      if (mediaType !== 'application/json') return new Response('content type must be application/json', { status: 415 })
-      let message
-      try {
-        message = await request.json()
-      } catch {
-        return rpcResponse('invalid-request', rpcFailure('system-monitor/bad-request', 'the request body is not JSON'))
-      }
-      const rpcId = typeof message?.rpcId === 'string' ? message.rpcId : 'invalid-request'
-      if (message?.type !== 'client-request' || message?.method !== ENDPOINT || typeof message?.rpcId !== 'string') {
-        return rpcResponse(rpcId, rpcFailure('system-monitor/bad-request', 'malformed Connection request envelope'))
-      }
-      try {
-        const value = await monitor.snapshot()
-        if (value === null) {
-          return rpcResponse(rpcId, rpcFailure('system-monitor/unavailable', 'the sampler is not running'))
-        }
-        return rpcResponse(rpcId, { ok: true, value })
-      } catch (error) {
-        console.error('[system-monitor] snapshot failed:', error)
-        return rpcResponse(rpcId, rpcFailure('system-monitor/sample-failed', 'sampling failed on this machine'))
-      }
-    },
-  }), 'system-monitor: snapshot endpoint')
+  ctx.effect(() => {
+    try {
+      return ctx.connection.fetch.register({
+        path: ROUTE_PATH,
+        methods: ['POST'],
+        requestBody: 'buffered',
+        async fetch(request) {
+          // Connection has already applied browser authentication and the Host
+          // and Origin trust fence; exact routes reject non-owner Peers.
+          if (request.method !== 'POST') return new Response('method not allowed', { status: 405 })
+          const mediaType = request.headers.get('content-type')?.split(';', 1)[0]?.trim().toLowerCase()
+          if (mediaType !== 'application/json') return new Response('content type must be application/json', { status: 415 })
+          let message
+          try {
+            message = await request.json()
+          } catch {
+            return rpcResponse('invalid-request', rpcFailure('system-monitor/bad-request', 'the request body is not JSON'))
+          }
+          const rpcId = typeof message?.rpcId === 'string' ? message.rpcId : 'invalid-request'
+          if (message?.type !== 'client-request' || message?.method !== ENDPOINT || typeof message?.rpcId !== 'string') {
+            return rpcResponse(rpcId, rpcFailure('system-monitor/bad-request', 'malformed Connection request envelope'))
+          }
+          try {
+            const value = await monitor.snapshot()
+            if (value === null) {
+              return rpcResponse(rpcId, rpcFailure('system-monitor/unavailable', 'the sampler is not running'))
+            }
+            return rpcResponse(rpcId, { ok: true, value })
+          } catch (error) {
+            console.error('[system-monitor] snapshot failed:', error)
+            return rpcResponse(rpcId, rpcFailure('system-monitor/sample-failed', 'sampling failed on this machine'))
+          }
+        },
+      })
+    } catch (error) {
+      // A stale registration from an earlier generation can still own this path
+      // until the Harness restarts. Keep the UI alive so the chip explains the
+      // failure instead of silently disappearing.
+      console.warn('[system-monitor] snapshot endpoint is unavailable:', error)
+      return () => {}
+    }
+  }, 'system-monitor: snapshot endpoint')
 }

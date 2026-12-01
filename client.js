@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@local/dsh-system-monitor',
+  id: '@lichaoci-lcc/dsh-system-monitor',
   factory(require) {
     const React = require('react')
     const h = React.createElement

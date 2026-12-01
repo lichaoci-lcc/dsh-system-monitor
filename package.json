@@ -1,6 +1,6 @@
 {
   "name": "@lichaoci-lcc/dsh-system-monitor",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "System monitor chip in the DSH header: CPU, GPU, memory, disk, network and chip temperatures of the machine that runs the Harness.",
   "keywords": [
     "deepseek-harness",
